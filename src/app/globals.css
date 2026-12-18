@@ -1,29 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --card: #141416;
+  --border: #303034;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-gold: #d4af37;
+  --color-gold-dark: #a98216;
+  --color-gold-light: #f4d878;
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.text-gold-gradient {
+  background: linear-gradient(110deg, #a98216, #f4d878, #d4af37);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
 .bg-grid {
   background-image:
     linear-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px),
@@ -37,10 +48,9 @@ body {
   50% { transform: translateY(-20px); }
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
+.animate-float { animation: float 6s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .animate-float { animation: none; }
 }
